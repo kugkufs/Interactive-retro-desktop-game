@@ -28,7 +28,7 @@ function appAppears() {
 
     fish.classList.remove("pop");
 
-    void fish.offsetWidth; // forces browser to restart animation
+    void fish.offsetWidth; 
 
     fish.classList.add("pop");
 }
@@ -43,8 +43,7 @@ function openApp(windowId) {
 
 function closeApp(windowId) {
     document.getElementById(windowId).style.display = "none";
-
-    // Start the failsafe when Messenger is closed
+    
     if (
         windowId === "buddyWindow" &&
         currentUser === "Rin" &&
@@ -55,7 +54,7 @@ function closeApp(windowId) {
 
         console.log("Messenger failsafe started!");
 
-        setTimeout(releaseDelayedMessengerMessages, 3000);
+        setTimeout(releaseDelayedMessengerMessages, 90000);
     }
 }
 
@@ -515,27 +514,22 @@ function releaseDelayedMessengerMessages() {
 
     delayedMessagesReleased = true;
 
-    // Add the new messages to the existing conversation
     conversations.Rin.Kelly.push(...delayedMessengerMessages);
 
-    // Make the desktop Messenger icon shake
     const messengerIcon = document.getElementById("messages");
-
+    
     messengerIcon.classList.remove("messenger-alert");
-
-    // Restart the animation
+    
     void messengerIcon.offsetWidth;
-
+    
     messengerIcon.classList.add("messenger-alert");
-
-    // Play notification sound
+    
     messengerNotificationSound.currentTime = 0;
 
     messengerNotificationSound.play().catch(error => {
         console.log("Notification sound could not play:", error);
     });
 
-    // If Messenger is already open, refresh the conversation
     const buddyWindow = document.getElementById("buddyWindow");
 
     if (
@@ -972,31 +966,25 @@ function startEyeTracking(eye) {
     document.addEventListener("mousemove", function (event) {
 
         const rect = eye.getBoundingClientRect();
-
-        // Find mouse position relative to the eye
+        
         const centerX = rect.left + rect.width / 2;
         const centerY = rect.top + rect.height / 2;
 
         let dx = (event.clientX - centerX) / 250;
         let dy = (event.clientY - centerY) / 250;
 
-        // Limit movement
         dx = Math.max(-1, Math.min(1, dx));
         dy = Math.max(-1, Math.min(1, dy));
 
-        // White eye: smallest movement
         const whiteX = dx * 2;
         const whiteY = dy * 2;
 
-        // Dark red iris: larger movement
         const irisX = dx * 6;
         const irisY = dy * 6;
 
-        // Red X: largest movement
         const xX = dx * 8;
         const xY = dy * 8;
 
-        // Apply movement
         eye.style.setProperty("--white-x", whiteX + "px");
         eye.style.setProperty("--white-y", whiteY + "px");
 
@@ -1228,16 +1216,13 @@ function revealPresentIcon() {
 
     if (!minesweeper) return;
 
-    // Stop the eye animation
     clearInterval(eyeBlinkInterval);
     clearTimeout(eyeBlinkTimeout);
 
-    // Create the present image
     const presentImage = document.createElement("img");
     presentImage.src = "images/PresentIcon.png";
     presentImage.alt = "Present";
 
-    // Replace the eye or original Minesweeper image
     const oldImage = minesweeper.querySelector(".eye-tracker") ||
         minesweeper.querySelector("img");
 
@@ -1247,14 +1232,12 @@ function revealPresentIcon() {
         minesweeper.prepend(presentImage);
     }
 
-    // Change the desktop label
     const label = minesweeper.querySelector("div");
 
     if (label) {
         label.textContent = "Last Message!";
     }
 
-    // Make it open the present app on double-click
     minesweeper.ondblclick = function () {
         openApp("presentWindow");
     };
