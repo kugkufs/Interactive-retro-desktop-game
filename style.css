@@ -9,6 +9,11 @@ body {
     font-size: 18px;
 }
 
+#desktop {
+    position: relative;
+    overflow: hidden;
+}
+
 /* Desktop icon */
 .icon {
     position: absolute;
@@ -310,7 +315,7 @@ img#cover {
     gap: 10px;
 }
 
-/* Password Window */
+
 #secretPassword {
     display: none;
 
@@ -368,7 +373,6 @@ img#cover {
 }
 }
 
-/* Container */
 .secretContainer,
 .folderContainer {
     padding: 20px;
@@ -386,7 +390,6 @@ img#cover {
     color: black;
 }
 
-/* Container */
 .secretContainer,
 .folderContainer {
     padding: 25px;
@@ -417,7 +420,6 @@ img#cover {
     border-bottom-left-radius: 10px;
 }
 
-/* Password Box */
 #passwordToCheck {
     width: 325px;
 
@@ -442,7 +444,6 @@ img#cover {
     flex-shrink: 0;
 }
 
-/* Enter Button */
 .secretContainer button {
     padding: 5px 15px;
 
@@ -486,17 +487,13 @@ img#cover {
 
 #fishButton {
     position: absolute;
-
-    left: 508px;
-    /* wherever the fish is */
-    top: 544px;
-
     width: 46px;
+    height: auto;
     cursor: pointer;
-
     z-index: 10;
     opacity: 0%;
 }
+
 
 @keyframes popIn {
     0% {
