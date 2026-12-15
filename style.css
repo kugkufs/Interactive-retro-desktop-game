@@ -491,7 +491,7 @@ img#cover {
     height: auto;
     cursor: pointer;
     z-index: 10;
-    opacity: 0%;
+    opacity: 100%;
 }
 
 
