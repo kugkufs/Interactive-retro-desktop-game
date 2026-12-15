@@ -33,6 +33,42 @@ function appAppears() {
     fish.classList.add("pop");
 }
 
+function positionFishButton() {
+    const desktop = document.getElementById("desktop");
+    const wallpaper = document.getElementById("wallpaper");
+    const fishButton = document.getElementById("fishButton");
+
+    const desktopWidth = desktop.clientWidth;
+    const desktopHeight = desktop.clientHeight;
+
+    const imageWidth = wallpaper.naturalWidth;
+    const imageHeight = wallpaper.naturalHeight;
+
+    if (!imageWidth || !imageHeight) return;
+
+    const scale = Math.max(
+        desktopWidth / imageWidth,
+        desktopHeight / imageHeight
+    );
+
+    const displayedWidth = imageWidth * scale;
+    const displayedHeight = imageHeight * scale;
+
+    const offsetX = (desktopWidth - displayedWidth) / 2;
+    const offsetY = (desktopHeight - displayedHeight) / 2;
+
+    const fishX = 942;
+    const fishY = 1115;
+
+    fishButton.style.left = `${fishX * scale + offsetX}px`;
+    fishButton.style.top = `${fishY * scale + offsetY}px`;
+    fishButton.style.transform = "translate(-50%, -50%)";
+}
+
+window.addEventListener("load", positionFishButton);
+window.addEventListener("resize", positionFishButton);
+
+
 function openApp(windowId) {
     document.getElementById(windowId).style.display = "block";
 
