@@ -183,7 +183,7 @@ function closeNotes(notesId) {
 const accounts = {
     Rin: {
         password: "706",
-        buddies: ["Kelly"]
+        buddies: ["Kel"]
     },
 
     Kel: {
@@ -194,7 +194,7 @@ const accounts = {
 
 const conversations = {
     Rin: {
-        Kelly: [
+        Kel: [
             {
                 sender: "Kelly",
                 text: "HAPPY 20TH TO YOU RINNERY!!! HOOORAY"
